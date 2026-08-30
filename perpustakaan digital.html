@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perpustakaan Digital Piksel - Lantai 1</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #101820;
+    --dark: #17212b;
+    --panel: #1d2b38;
+    --border: #f5d76e;
+
+    --yellow: #ffd84d;
+    --orange: #ff9f43;
+    --cyan: #42e8ff;
+    --green: #70e000;
+    --pink: #ff6ec7;
+
+    --text: #fff7d6;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: "Press Start 2P", monospace;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 50% 20%, #243b4a 0%, transparent 35%),
+        linear-gradient(#0b1117, #111d26);
+
+    image-rendering: pixelated;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   BACKGROUND PIXEL GRID
+========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+
+    background-size: 32px 32px;
+
+    z-index: -1;
+}
+
+
+/* =========================================================
+   GAME CONTAINER
+========================================================= */
+
+.game {
+    width: min(1200px, 96%);
+    margin: 20px auto 40px;
+}
+
+
+/* =========================================================
+   TOP HUD
+========================================================= */
+
+.top-hud {
+    display: grid;
+
+    grid-template-columns: 260px 1fr 260px;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+
+/* HUD BOX */
+
+.hud-box {
+    background: #1a2833;
+
+    border: 4px solid #344c5b;
+
+    box-shadow:
+        0 0 0 3px #0a0f13,
+        6px 6px 0 #050709;
+
+    padding: 12px;
+
+    min-height: 90px;
+}
+
+
+/* PLAYER */
+
+.player {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5a3b2e 0 30%,
+            #171c25 30% 60%,
+            #4e91a8 60%
+        );
+
+    border: 3px solid var(--yellow);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.player-info {
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.level {
+    color: var(--yellow);
+}
+
+
+/* XP BAR */
+
+.xp-bar {
+    width: 100%;
+    height: 12px;
+
+    border: 2px solid #080b0d;
+
+    background: #10161b;
+
+    margin-top: 4px;
+}
+
+.xp-fill {
+    width: 65%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #20d6ff,
+        #74f7ff
+    );
+
+    animation: xpPulse 2s infinite;
+}
+
+@keyframes xpPulse {
+    50% {
+        filter: brightness(1.4);
+    }
+}
+
+
+/* TITLE */
+
+.game-title {
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    border-color: var(--yellow);
+
+    position: relative;
+}
+
+.game-title small {
+    color: var(--cyan);
+
+    font-size: 8px;
+
+    margin-bottom: 12px;
+}
+
+.game-title h1 {
+    font-size: clamp(18px, 3vw, 30px);
+
+    line-height: 1.4;
+
+    color: var(--yellow);
+
+    text-shadow:
+        3px 3px 0 #7b3f00;
+}
+
+
+/* RIGHT HUD */
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 10px;
+
+    font-size: 9px;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+}
+
+.coin {
+    color: var(--yellow);
+}
+
+.weather {
+    color: #ffb347;
+}
+
+
+/* =========================================================
+   MAP
+========================================================= */
+
+.library-map {
+
+    position: relative;
+
+    min-height: 850px;
+
+    padding: 30px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,.025) 2px,
+            transparent 2px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.025) 2px,
+            transparent 2px
+        ),
+        #29343a;
+
+    background-size: 40px 40px;
+
+    border: 5px solid #806b43;
+
+    box-shadow:
+        0 0 0 4px #0b0e10,
+        10px 10px 0 #050607;
+}
+
+
+/* =========================================================
+   DECORATION
+========================================================= */
+
+.wall {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    height: 30px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #4b3827 0 50px,
+            #6a4b2f 50px 100px
+        );
+
+    border-bottom: 5px solid #1b1611;
+}
+
+.wall.top {
+    top: 0;
+}
+
+.wall.bottom {
+    bottom: 0;
+
+    border-top: 5px solid #1b1611;
+    border-bottom: 0;
+}
+
+
+/* BOOKSHELVES */
+
+.bookshelf {
+    position: absolute;
+
+    width: 65px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 8px;
+
+    background: #4b3020;
+
+    border: 4px solid #21150f;
+
+    box-shadow: 4px 4px 0 #111;
+}
+
+.bookshelf span {
+    height: 18px;
+
+    border-bottom: 3px solid #23160f;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #e5a43a 0 8px,
+            #7d4028 8px 15px,
+            #4c7691 15px 23px,
+            #c65b43 23px 30px
+        );
+}
+
+.shelf1 {
+    left: 10px;
+    top: 100px;
+}
+
+.shelf2 {
+    right: 10px;
+    top: 100px;
+}
+
+.shelf3 {
+    left: 10px;
+    bottom: 150px;
+}
+
+.shelf4 {
+    right: 10px;
+    bottom: 150px;
+}
+
+
+/* =========================================================
+   FLOOR TITLE
+========================================================= */
+
+.floor-title {
+
+    text-align: center;
+
+    position: relative;
+
+    z-index: 3;
+
+    margin: 5px auto 25px;
+
+    width: fit-content;
+
+    background: #19252e;
+
+    border: 4px solid var(--yellow);
+
+    padding: 12px 22px;
+
+    box-shadow:
+        5px 5px 0 #080b0d;
+}
+
+.floor-title h2 {
+    font-size: 13px;
+
+    color: var(--yellow);
+}
+
+.floor-title p {
+    margin-top: 8px;
+
+    font-size: 7px;
+
+    color: #8be9fd;
+}
+
+
+/* =========================================================
+   INFORMATION BOARD
+========================================================= */
+
+.info-board {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(700px, 90%);
+
+    margin: 0 auto 35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dfb875,
+            #f3d598
+        );
+
+    color: #332315;
+
+    border: 5px solid #694522;
+
+    box-shadow:
+        0 0 0 3px #1c130c,
+        8px 8px 0 #08090a;
+
+    padding: 20px;
+}
+
+.info-board h3 {
+
+    text-align: center;
+
+    font-size: 11px;
+
+    margin-bottom: 16px;
+
+    color: #533719;
+}
+
+.info-board p {
+
+    font-family: "Press Start 2P", monospace;
+
+    font-size: 7px;
+
+    line-height: 2;
+
+    margin: 5px 0;
+}
+
+
+/* =========================================================
+   DDC AREA
+========================================================= */
+
+.ddc-title {
+
+    position: relative;
+
+    text-align: center;
+
+    font-size: 10px;
+
+    color: var(--cyan);
+
+    margin-bottom: 20px;
+
+    text-shadow: 2px 2px #062e36;
+}
+
+
+/* ROOM GRID */
+
+.room-grid {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(850px, 90%);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+/* =========================================================
+   ROOM
+========================================================= */
+
+.room {
+
+    position: relative;
+
+    min-height: 220px;
+
+    padding: 15px;
+
+    border: 5px solid;
+
+    background: #18242c;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s,
+        filter .15s;
+}
+
+.room:hover {
+
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    filter: brightness(1.25);
+
+    z-index: 5;
+}
+
+
+/* ROOM TOP */
+
+.room-code {
+
+    text-align: center;
+
+    font-size: 20px;
+
+    margin-bottom: 12px;
+}
+
+.room-name {
+
+    text-align: center;
+
+    font-size: 8px;
+
+    line-height: 1.7;
+
+    min-height: 40px;
+}
+
+
+/* PORTAL */
+
+.portal {
+
+    width: 90px;
+    height: 70px;
+
+    margin: 15px auto 0;
+
+    border: 5px solid;
+
+    border-radius: 45px 45px 5px 5px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 30px;
+
+    animation: portalFloat 2s infinite ease-in-out;
+}
+
+@keyframes portalFloat {
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+/* =========================================================
+   ROOM COLORS
+========================================================= */
+
+.room-000 {
+    border-color: #28c8ff;
+}
+
+.room-000 .room-code {
+    color: #28c8ff;
+}
+
+.room-000 .portal {
+    border-color: #28c8ff;
+
+    color: #28c8ff;
+
+    box-shadow:
+        0 0 15px #28c8ff,
+        inset 0 0 15px rgba(40,200,255,.4);
+}
+
+
+.room-100 {
+    border-color: #e879f9;
+}
+
+.room-100 .room-code {
+    color: #e879f9;
+}
+
+.room-100 .portal {
+    border-color: #e879f9;
+
+    color: #e879f9;
+
+    box-shadow:
+        0 0 15px #e879f9,
+        inset 0 0 15px rgba(232,121,249,.4);
+}
+
+
+.room-200 {
+    border-color: #8be000;
+}
+
+.room-200 .room-code {
+    color: #8be000;
+}
+
+.room-200 .portal {
+    border-color: #8be000;
+
+    color: #8be000;
+
+    box-shadow:
+        0 0 15px #8be000,
+        inset 0 0 15px rgba(139,224,0,.4);
+}
+
+
+.room-300 {
+    border-color: #ff9f43;
+}
+
+.room-300 .room-code {
+    color: #ff9f43;
+}
+
+.room-300 .portal {
+    border-color: #ff9f43;
+
+    color: #ff9f43;
+
+    box-shadow:
+        0 0 15px #ff9f43,
+        inset 0 0 15px rgba(255,159,67,.4);
+}
+
+
+/* =========================================================
+   PLAYER
+========================================================= */
+
+.player-character {
+
+    position: absolute;
+
+    z-index: 8;
+
+    left: 50%;
+
+    bottom: 95px;
+
+    transform: translateX(-50%);
+
+    text-align: center;
+
+    animation: playerIdle 1.8s infinite ease-in-out;
+}
+
+.character {
+
+    width: 42px;
+    height: 55px;
+
+    margin: auto;
+
+    position: relative;
+}
+
+
+/* head */
+
+.character::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 8px;
+
+    width: 27px;
+    height: 27px;
+
+    background: #e8a878;
+
+    border: 4px solid #151515;
+
+    box-shadow:
+        inset 0 8px #201a1b;
+}
+
+
+/* body */
+
+.character::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 5px;
+    top: 28px;
+
+    width: 33px;
+    height: 25px;
+
+    background: #3e8ed0;
+
+    border: 4px solid #151515;
+}
+
+.player-name {
+
+    font-size: 6px;
+
+    color: var(--yellow);
+
+    margin-top: 5px;
+}
+
+@keyframes playerIdle {
+
+    50% {
+        transform:
+            translateX(-50%)
+            translateY(-4px);
+    }
+}
+
+
+/* =========================================================
+   STAIRS
+========================================================= */
+
+.stairs {
+
+    position: absolute;
+
+    right: 25px;
+    bottom: 35px;
+
+    z-index: 6;
+
+    width: 190px;
+
+    padding: 10px;
+
+    text-align: center;
+
+    background: #1b2630;
+
+    border: 4px solid #b48cff;
+
+    box-shadow:
+        0 0 15px rgba(180,140,255,.4),
+        5px 5px 0 #07090a;
+
+    cursor: pointer;
+
+    transition: .15s;
+}
+
+.stairs:hover {
+
+    transform: translateY(-5px);
+
+    background: #263746;
+}
+
+.stairs-icon {
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+.stairs-title {
+
+    font-size: 8px;
+
+    color: #d7bdff;
+
+}
+
+
+/* =========================================================
+   BOTTOM MENU
+========================================================= */
+
+.bottom-menu {
+
+    margin-top: 18px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.menu-btn {
+
+    min-width: 130px;
+
+    padding: 13px 10px;
+
+    background: #1a2833;
+
+    color: white;
+
+    border: 4px solid #536c7c;
+
+    box-shadow:
+        4px 4px 0 #07090a;
+
+    font-family: inherit;
+
+    font-size: 7px;
+
+    cursor: pointer;
+
+    transition: .12s;
+}
+
+.menu-btn:hover {
+
+    transform: translateY(-4px);
+
+    border-color: var(--yellow);
+
+    color: var(--yellow);
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(3,6,8,.88);
+
+    backdrop-filter: blur(3px);
+}
+
+.modal.active {
+
+    display: flex;
+}
+
+.modal-content {
+
+    width: min(600px, 100%);
+
+    max-height: 80vh;
+
+    overflow-y: auto;
+
+    background: #192731;
+
+    border: 5px solid var(--yellow);
+
+    box-shadow:
+        0 0 0 4px #080a0c,
+        10px 10px 0 #000;
+
+    padding: 25px;
+
+    animation: modalOpen .2s ease-out;
+}
+
+@keyframes modalOpen {
+
+    from {
+        transform: scale(.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal h2 {
+
+    color: var(--yellow);
+
+    font-size: 12px;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+
+/* BOOK */
+
+.book {
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+
+    padding: 13px;
+
+    margin-bottom: 8px;
+
+    background: #243640;
+
+    border: 2px solid #3b5562;
+
+    font-size: 7px;
+
+    line-height: 1.6;
+}
+
+.book-number {
+
+    color: var(--cyan);
+
+    font-size: 10px;
+}
+
+.close-btn {
+
+    display: block;
+
+    margin: 20px auto 0;
+
+    padding: 12px 18px;
+
+    background: #b83b5e;
+
+    color: white;
+
+    border: 3px solid white;
+
+    font-family: inherit;
+
+    font-size: 7px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+
+    position: fixed;
+
+    left: 50%;
+    bottom: 25px;
+
+    transform:
+        translateX(-50%)
+        translateY(100px);
+
+    background: #16242d;
+
+    border: 3px solid var(--yellow);
+
+    padding: 13px 18px;
+
+    font-size: 7px;
+
+    z-index: 200;
+
+    box-shadow: 5px 5px 0 #000;
+
+    transition: .3s;
+
+    opacity: 0;
+}
+
+.toast.show {
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+    opacity: 1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .top-hud {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .game-title {
+
+        order: -1;
+
+        min-height: 100px;
+    }
+
+    .library-map {
+
+        min-height: 1050px;
+
+        padding: 20px 10px;
+    }
+
+    .room-grid {
+
+        grid-template-columns: 1fr;
+
+        width: 90%;
+    }
+
+    .room {
+
+        min-height: 190px;
+    }
+
+    .stairs {
+
+        right: 50%;
+
+        transform: translateX(50%);
+
+    }
+
+    .stairs:hover {
+
+        transform:
+            translateX(50%)
+            translateY(-5px);
+    }
+
+    .player-character {
+
+        bottom: 120px;
+    }
+
+    .bookshelf {
+
+        display: none;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="game">
+
+    <!-- =====================================================
+         HUD
+    ====================================================== -->
+
+    <div class="top-hud">
+
+        <!-- PLAYER -->
+        <div class="hud-box player">
+
+            <div class="avatar">
+                🧑‍🎓
+            </div>
+
+            <div class="player-info">
+
+                <div>PEMAIN</div>
+
+                <div class="level">
+                    LV. 01
+                </div>
+
+                <div>
+                    XP
+                </div>
+
+                <div class="xp-bar">
+                    <div class="xp-fill"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TITLE -->
+        <div class="hud-box game-title">
+
+            <small>
+                🏛️ DIGITAL LIBRARY RPG
+            </small>
+
+            <h1>
+                PERPUSTAKAAN<br>
+                DIGITAL PIKSEL
+            </h1>
+
+        </div>
+
+
+        <!-- STATS -->
+        <div class="hud-box stats">
+
+            <div class="stat">
+                <span>☀ CUACA</span>
+                <span class="weather">CERAH</span>
+            </div>
+
+            <div class="stat">
+                <span>🪙 KOIN</span>
+                <span class="coin">250</span>
+            </div>
+
+            <div class="stat">
+                <span>📖 ILMU</span>
+                <span>87%</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAP
+    ====================================================== -->
+
+    <main class="library-map">
+
+        <div class="wall top"></div>
+        <div class="wall bottom"></div>
+
+
+        <!-- BOOKSHELVES -->
+
+        <div class="bookshelf shelf1">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="bookshelf shelf2">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="bookshelf shelf3">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="bookshelf shelf4">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+
+        <!-- FLOOR -->
+
+        <div class="floor-title">
+
+            <h2>
+                📍 LANTAI 1
+            </h2>
+
+            <p>
+                ZONA PENGETAHUAN DASAR
+            </p>
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="info-board">
+
+            <h3>
+                📜 PAPAN INFORMASI
+            </h3>
+
+            <p>
+                ❤️ Selamat datang, petualang ilmu!
+            </p>
+
+            <p>
+                🖥️ Kelas 000 menyediakan komputer & informasi.
+            </p>
+
+            <p>
+                📚 Pilih salah satu zona DDC untuk menjelajah.
+            </p>
+
+            <p>
+                🪜 Tangga di bawah membawa kamu ke Lantai 2.
+            </p>
+
+        </div>
+
+
+        <!-- DDC -->
+
+        <div class="ddc-title">
+            ✦ PILIH ZONA PENGETAHUAN ✦
+        </div>
+
+
+        <div class="room-grid">
+
+
+            <!-- 000 -->
+
+            <div
+                class="room room-000"
+                onclick="openRoom('000')"
+            >
+
+                <div class="room-code">
+                    [ 000 ]
+                </div>
+
+                <div class="room-name">
+                    KARYA UMUM,<br>
+                    KOMPUTER & INFORMASI
+                </div>
+
+                <div class="portal">
+                    🖥️
+                </div>
+
+            </div>
+
+
+            <!-- 100 -->
+
+            <div
+                class="room room-100"
+                onclick="openRoom('100')"
+            >
+
+                <div class="room-code">
+                    [ 100 ]
+                </div>
+
+                <div class="room-name">
+                    FILSAFAT &<br>
+                    PSIKOLOGI
+                </div>
+
+                <div class="portal">
+                    🧠
+                </div>
+
+            </div>
+
+
+            <!-- 200 -->
+
+            <div
+                class="room room-200"
+                onclick="openRoom('200')"
+            >
+
+                <div class="room-code">
+                    [ 200 ]
+                </div>
+
+                <div class="room-name">
+                    AGAMA
+                </div>
+
+                <div class="portal">
+                    ☪
+                </div>
+
+            </div>
+
+
+            <!-- 300 -->
+
+            <div
+                class="room room-300"
+                onclick="openRoom('300')"
+            >
+
+                <div class="room-code">
+                    [ 300 ]
+                </div>
+
+                <div class="room-name">
+                    ILMU-ILMU<br>
+                    SOSIAL
+                </div>
+
+                <div class="portal">
+                    👥
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PLAYER CHARACTER -->
+
+        <div class="player-character">
+
+            <div class="character"></div>
+
+            <div class="player-name">
+                YOU
+            </div>
+
+        </div>
+
+
+        <!-- STAIRS -->
+
+        <div
+            class="stairs"
+            onclick="nextFloor()"
+        >
+
+            <div class="stairs-icon">
+                🪜
+            </div>
+
+            <div class="stairs-title">
+                MENUJU<br>
+                LANTAI 2
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         BOTTOM MENU
+    ====================================================== -->
+
+    <div class="bottom-menu">
+
+        <button
+            class="menu-btn"
+            onclick="showToast('🎒 Inventory belum dibuka')"
+        >
+            🎒<br><br>
+            INVENTORI
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="showToast('🗺️ Kamu berada di Lantai 1')"
+        >
+            🗺️<br><br>
+            PETA
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="showToast('🏆 Achievement: Penjelajah Lantai 1')"
+        >
+            🏆<br><br>
+            ACHIEVEMENT
+        </button>
+
+        <button
+            class="menu-btn"
+            onclick="showToast('⚙️ Pengaturan akan segera tersedia')"
+        >
+            ⚙️<br><br>
+            PENGATURAN
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MODAL BUKU
+====================================================== -->
+
+<div
+    class="modal"
+    id="roomModal"
+>
+
+    <div class="modal-content">
+
+        <h2 id="modalTitle">
+            KATALOG
+        </h2>
+
+        <div id="bookList"></div>
+
+        <button
+            class="close-btn"
+            onclick="closeRoom()"
+        >
+            ✕ KEMBALI
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast"
+>
+</div>
+
+
+<script>
+
+/* =========================================================
+   DATA BUKU
+========================================================= */
+
+const booksData = {
+
+    "000": [
+        "Pengantar Ilmu Perpustakaan",
+        "Dasar-Dasar Pemrograman Web",
+        "Etika Informasi & Dunia Siber",
+        "Teknologi Informasi untuk Pemula",
+        "Sistem Informasi Perpustakaan"
+    ],
+
+    "100": [
+        "Pengantar Psikologi Modern",
+        "Logika dan Komunikasi",
+        "Sejarah Filsafat Barat",
+        "Psikologi Perkembangan",
+        "Dasar-Dasar Filsafat"
+    ],
+
+    "200": [
+        "Studi Islam dan Peradaban",
+        "Perbandingan Agama Dunia",
+        "Akhlak dan Moralitas",
+        "Sejarah Agama",
+        "Filsafat Agama"
+    ],
+
+    "300": [
+        "Sosiologi Suatu Pengantar",
+        "Pengantar Ilmu Hukum",
+        "Sistem Ekonomi Indonesia",
+        "Ilmu Politik Dasar",
+        "Pengantar Ilmu Sosial"
+    ]
+
+};
+
+
+/* =========================================================
+   NAMA RUANG
+========================================================= */
+
+const roomNames = {
+
+    "000": "KELAS 000 — KARYA UMUM",
+
+    "100": "KELAS 100 — FILSAFAT & PSIKOLOGI",
+
+    "200": "KELAS 200 — AGAMA",
+
+    "300": "KELAS 300 — ILMU-ILMU SOSIAL"
+
+};
+
+
+/* =========================================================
+   OPEN ROOM
+========================================================= */
+
+function openRoom(code) {
+
+    const modal =
+        document.getElementById("roomModal");
+
+    const title =
+        document.getElementById("modalTitle");
+
+    const bookList =
+        document.getElementById("bookList");
+
+
+    title.innerText =
+        roomNames[code];
+
+
+    bookList.innerHTML = "";
+
+
+    booksData[code].forEach(
+        (book, index) => {
+
+            const item =
+                document.createElement("div");
+
+            item.className = "book";
+
+
+            item.innerHTML = `
+                <div class="book-number">
+                    ${String(index + 1).padStart(2, "0")}
+                </div>
+
+                <div>
+                    📖 ${book}
+                </div>
+            `;
+
+
+            bookList.appendChild(item);
+
+        }
+    );
+
+
+    modal.classList.add("active");
+
+}
+
+
+/* =========================================================
+   CLOSE ROOM
+========================================================= */
+
+function closeRoom() {
+
+    document
+        .getElementById("roomModal")
+        .classList.remove("active");
+
+}
+
+
+/* =========================================================
+   CLICK OUTSIDE MODAL
+========================================================= */
+
+document
+    .getElementById("roomModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+
+                closeRoom();
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   NEXT FLOOR
+========================================================= */
+
+function nextFloor() {
+
+    showToast(
+        "🪜 Kamu memasuki tangga menuju Lantai 2..."
+    );
+
+    setTimeout(() => {
+
+        /*
+           GANTI "lantai2.html"
+           DENGAN NAMA FILE LANTAI 2 KAMU
+        */
+
+        window.location.href =
+            "lantai2.html";
+
+    }, 1200);
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.innerText =
+        message;
+
+
+    toast.classList.add("show");
+
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2200);
+
+}
+
+</script>
+
+</body>
+</html>
